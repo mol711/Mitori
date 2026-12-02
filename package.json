@@ -1,0 +1,36 @@
+{
+  "name": "mitori",
+  "version": "0.1.0",
+  "description": "Visual floor-plan mapper for project folder structures",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "mitori": "./dist/cli.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:web": "vite build",
+    "build:cli": "esbuild src/cli/index.ts --bundle --platform=node --target=node20 --format=esm --packages=external --banner:js=\"#!/usr/bin/env node\" --outfile=dist/cli.js",
+    "build": "npm run build:web && npm run build:cli",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "ignore": "^7.0.5",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.24.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}
